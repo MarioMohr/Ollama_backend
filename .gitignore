@@ -1,0 +1,6 @@
+# Ignore Ollama model weights and runtime data
+data/
+
+# Ignore local enviroment files and credentials
+.env
+*.log

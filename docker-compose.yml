@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ollama_backend:
+    build: .
+    container_name: ollama_backend
+    restart: unless-stopped
+    volumes:
+      - ./data:/root/.ollama
+      - ./app:/ollama_backend/app
+    networks:
+      - ollama_network
+    ports:
+      - "11434:11434"
+
+networks:
+  ollama_network:
+    external: true
+
